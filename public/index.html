@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Buddy</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand-card">
+        <div class="brand-mark">CB</div>
+        <div>
+          <span class="eyebrow">Career Buddy</span>
+          <h1>Career Buddy</h1>
+          <p class="subtitle">Training first. Interview readiness second. Job applications as support.</p>
+        </div>
+      </div>
+      <div class="session-panel">
+        <span id="sessionLabel" class="session">Guest preview mode</span>
+        <div class="row between center">
+          <div>
+            <strong id="displayName">Guest</strong>
+            <p class="meta" id="userBadge">Preview</p>
+          </div>
+          <button id="logoutBtn" class="ghost hidden">Log out</button>
+        </div>
+      </div>
+      <nav class="tabs tabs-vertical">
+        <button class="tab active" data-tab="overview" type="button">Overview</button>
+        <button class="tab" data-tab="career" type="button">Training hub</button>
+        <button class="tab" data-tab="interview" type="button">Interview prep</button>
+        <button class="tab" data-tab="apply" type="button">Apply support</button>
+        <button class="tab" data-tab="profile" type="button">Profile</button>
+        <button class="tab" data-tab="admin" type="button">Admin</button>
+      </nav>
+      <div class="sidebar-note panel-lite">
+        <h3>What is inside</h3>
+        <ul>
+          <li>Bright, high-contrast dashboard UI</li>
+          <li>KOSKE training topics grouped clearly</li>
+          <li>Interactive tab navigation</li>
+          <li>Working sign-in and username display</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-topbar">
+        <div>
+          <span class="eyebrow">Career journey platform</span>
+          <h2>Learn, prepare, apply, and keep growing</h2>
+        </div>
+        <div class="topbar-actions">
+          <div class="mini-stat"><span>Training-first focus</span><strong>60%</strong></div>
+          <div class="mini-stat"><span>Support tools</span><strong>40%</strong></div>
+        </div>
+      </header>
+
+      <section id="authView" class="auth-grid">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">MVP direction</span>
+            <h2>Your full career journey platform</h2>
+            <p>Career Buddy helps users understand their goals, follow personalised learning paths, practise for interviews, and apply with stronger positioning and better questions.</p>
+            <div class="hero-stats">
+              <div><strong>7</strong><span>KOSKE topic modules</span></div>
+              <div><strong>1</strong><span>Training-first experience</span></div>
+              <div><strong>∞</strong><span>Continuous growth mindset</span></div>
+            </div>
+          </div>
+          <div class="hero-glow"></div>
+        </div>
+        <div class="auth-forms stack">
+          <div class="panel auth-panel">
+            <h3>Create account</h3>
+            <form id="registerForm" class="stack">
+              <input name="name" placeholder="Full name" required />
+              <input name="email" type="email" placeholder="Email" required />
+              <input name="password" type="password" placeholder="Password" required />
+              <button type="submit">Create account</button>
+            </form>
+          </div>
+          <div class="panel auth-panel">
+            <h3>Log in</h3>
+            <form id="loginForm" class="stack">
+              <input name="email" type="email" placeholder="Email" required />
+              <input name="password" type="password" placeholder="Password" required />
+              <button type="submit">Log in</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="appView">
+        <section id="tab-overview" class="tab-panel active">
+          <div class="hero-banner panel gradient-panel">
+            <div>
+              <span class="eyebrow">Main product</span>
+              <h2>Your career journey dashboard</h2>
+              <p id="missionText">Career Buddy helps users clarify goals, build a personalised learning path, prepare for interviews, apply effectively, and continue growing after employment.</p>
+            </div>
+            <div class="hero-score-wrap">
+              <div class="score-card glow-box">
+                <span>Readiness</span>
+                <strong id="readinessScore">0%</strong>
+                <small id="trainingCompletionText">0 of 7 topics completed</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid three stat-grid">
+            <div class="panel stat colorful-card cyan"><span>Market skills</span><strong id="marketCount">0</strong></div>
+            <div class="panel stat colorful-card yellow"><span>Missing skills</span><strong id="missingCount">0</strong></div>
+            <div class="panel stat colorful-card pink"><span>Applications tracked</span><strong id="applicationsCount">0</strong></div>
+          </div>
+
+          <div class="panel progress-panel">
+            <div class="row between center">
+              <div>
+                <h3>Training progress</h3>
+                <p class="meta">Track how far you have moved through the KOSKE-based learning journey.</p>
+              </div>
+              <span id="trainingCompletionBadge" class="chip ok">0%</span>
+            </div>
+            <div class="progress-track"><div id="trainingCompletionBar" class="progress-fill"></div></div>
+          </div>
+
+          <div class="grid two">
+            <div class="panel"><h3>Suggested journey</h3><div id="journeyList" class="list compact"></div></div>
+            <div class="panel"><h3>Self-assessment status</h3><div id="assessmentList" class="list compact"></div></div>
+          </div>
+          <div class="panel"><h3>Training topic progress</h3><div id="trainingTopicProgress" class="list"></div></div>
+        </section>
+
+        <section id="tab-career" class="tab-panel">
+          <div class="hero-banner panel bright-panel">
+            <div>
+              <span class="eyebrow">Primary focus</span>
+              <h2>Training hub</h2>
+              <p>Summarised training materials organised into practical topics: profile, CV clarity, AI and LinkedIn, recruiter contact, cover letters, interviews, and a weekly execution system.</p>
+            </div>
+          </div>
+          <div class="grid two training-top-grid">
+            <div class="panel">
+              <div class="row between center"><h3>Training topics</h3><span class="chip soft">Click a card to view the lesson</span></div>
+              <div id="trainingTopics" class="topic-grid"></div>
+            </div>
+            <div class="panel">
+              <h3>Market alignment</h3>
+              <p class="meta">These insights adapt to the profile the user saves in Career Buddy.</p>
+              <div class="insight-box"><h4>Missing skills</h4><div id="missingSkills" class="chips"></div></div>
+              <div class="insight-box"><h4>Strengths</h4><div id="strengths" class="chips"></div></div>
+            </div>
+          </div>
+
+          <div class="grid two feature-grid">
+            <div class="panel module-viewer">
+              <div class="row between center">
+                <div id="moduleMeta" class="module-meta"></div>
+                <span id="moduleStatus" class="chip warn">In progress</span>
+              </div>
+              <h3 id="moduleTitle">Choose a training topic</h3>
+              <p id="moduleSummary" class="module-summary">Select a topic card to see the summary, action steps, and exercises.</p>
+              <details class="lesson-accordion" open><summary>Key ideas</summary><div id="moduleIdeas" class="list compact"></div></details>
+              <details class="lesson-accordion" open><summary>Action steps</summary><div id="moduleActions" class="list compact"></div></details>
+              <div class="two-col-grid">
+                <details class="lesson-accordion" open><summary>Exercises</summary><div id="moduleExercises" class="list compact"></div></details>
+                <details class="lesson-accordion" open><summary>Common mistakes</summary><div id="moduleMistakes" class="list compact"></div></details>
+              </div>
+              <div class="panel-lite lesson-list-panel">
+                <div class="row between center"><h3>Lesson breakdown</h3><span class="chip soft">Click to expand</span></div>
+                <div id="moduleLessons" class="lesson-stack"></div>
+              </div>
+              <div class="module-actions"><button id="completeModuleBtn" type="button">Mark topic complete</button></div>
+            </div>
+            <div class="stack gap-20">
+              <div class="panel"><h3>Recommended training</h3><div id="courseList" class="list"></div></div>
+              <div class="panel"><h3>Source materials</h3><div id="moduleResources" class="resource-list"></div></div>
+              <div class="panel">
+                <h3>Create learning plan</h3>
+                <form id="learningPlanForm" class="stack">
+                  <input name="title" placeholder="Course or activity title" required />
+                  <input name="provider" placeholder="Provider" />
+                  <input name="category" placeholder="Category e.g. interview practice" />
+                  <select name="status">
+                    <option value="planned">Planned</option>
+                    <option value="in-progress">In progress</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                  <textarea name="notes" placeholder="Why this matters now"></textarea>
+                  <button type="submit">Add to learning plan</button>
+                </form>
+              </div>
+              <div class="panel"><h3>Learning plan</h3><div id="learningPlanList" class="list"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-interview" class="tab-panel">
+          <div class="grid two">
+            <div class="panel gradient-panel subtle-gradient">
+              <span class="eyebrow">First support phase</span>
+              <h2>Interview preparation</h2>
+              <p class="meta">Use the interview materials, STAR thinking, and generate a tailored prep pack here.</p>
+              <form id="interviewPrepForm" class="stack">
+                <input name="role" placeholder="Role e.g. Data Analyst" />
+                <input name="company" placeholder="Company" />
+                <button type="submit">Generate interview prep</button>
+              </form>
+            </div>
+            <div class="panel"><h3>Latest prep pack</h3><div id="interviewOutput" class="list"></div></div>
+          </div>
+
+          <div class="grid two interview-grid-extra">
+            <div class="panel">
+              <div class="row between center"><h3>AI mock interview</h3><span class="chip soft">Browser voice + live coaching</span></div>
+              <p class="meta">Start a guided practice session with AI voice prompts, browser speech recognition, score-by-score feedback, and answer rewrites.</p>
+              <div class="stack">
+                <input id="mockRole" placeholder="Target role" />
+                <div class="grid two compact-grid">
+                  <select id="mockMode">
+                    <option value="mixed">Mixed</option>
+                    <option value="behavioral">Behavioral</option>
+                    <option value="technical">Technical</option>
+                  </select>
+                  <select id="mockDifficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </div>
+                <input id="mockJobUrl" placeholder="Optional job ad URL" />
+                <textarea id="mockResumeText" placeholder="Optional resume text or profile summary"></textarea>
+                <div class="grid two compact-grid">
+                  <label>Preparation time
+                    <select id="mockPrepTime">
+                      <option value="0">No delay</option>
+                      <option value="15">15 seconds</option>
+                      <option value="30" selected>30 seconds</option>
+                      <option value="45">45 seconds</option>
+                      <option value="60">60 seconds</option>
+                    </select>
+                  </label>
+                  <label>Answer style
+                    <select id="mockAnswerStyle">
+                      <option value="spoken" selected>Speak answer</option>
+                      <option value="typed">Type answer</option>
+                      <option value="mixed">Notes + speech</option>
+                    </select>
+                  </label>
+                </div>
+                <p class="meta">The AI will ask a question, then give you preparation time so you can write notes before answering.</p>
+                <button id="startMockInterviewBtn" type="button">Start mock interview</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="row between center">
+                <div>
+                  <h3>Interview room</h3>
+                  <p class="meta">AI speaks first, then listens while you answer.</p>
+                </div>
+                <div class="row center">
+                  <span id="interviewStateBadge" class="chip warn">IDLE</span>
+                  <span id="interviewTimer" class="chip soft">00:00</span>
+                </div>
+              </div>
+              <div class="interview-room-grid">
+                <div class="video-card">
+                  <video id="interviewCamera" autoplay muted playsinline></video>
+                  <p class="meta">Camera preview stays local in the browser for this MVP.</p>
+                </div>
+                <div class="stack">
+                  <div class="panel-lite interview-subpanel">
+                    <h4>Current question</h4>
+                    <div id="interviewQuestion" class="question-text">No question yet.</div>
+                  </div>
+                  <div class="panel-lite interview-subpanel">
+                    <h4>Live transcript</h4>
+                    <div id="interviewPartialTranscript" class="transcript-block">Waiting for your answer…</div>
+                    <div id="interviewFinalTranscript" class="transcript-final"></div>
+                  </div>
+                  <div class="grid two compact-grid">
+                    <div class="panel-lite interview-subpanel">
+                      <h4>Answer notes</h4>
+                      <textarea id="interviewNotes" placeholder="Write bullet points or STAR notes before you answer."></textarea>
+                    </div>
+                    <div class="panel-lite interview-subpanel">
+                      <h4>Typed answer fallback</h4>
+                      <textarea id="interviewTypedAnswer" placeholder="If speech capture is weak, type your answer here and click End Answer."></textarea>
+                    </div>
+                  </div>
+                  <div class="row wrap-gap">
+                    <button id="interviewBeginAnswerBtn" type="button" class="secondary-action" disabled>Start answering now</button>
+                    <button id="interviewEndAnswerBtn" type="button" disabled>End Answer</button>
+                    <button id="interviewPauseBtn" type="button" class="secondary-action" disabled>Pause interview</button>
+                    <button id="interviewResumeBtn" type="button" class="secondary-action" disabled>Resume interview</button>
+                    <button id="interviewStopBtn" type="button" class="danger-action" disabled>Stop interview</button>
+                    <button id="interviewCameraToggleBtn" type="button" class="secondary-action">Camera off</button>
+                    <button id="interviewReplayBtn" type="button" class="secondary-action" disabled>Replay question</button>
+                    <button id="interviewFinishBtn" type="button" class="secondary-action">Finish & score</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two interview-grid-extra">
+            <div class="panel">
+              <h3>Per-answer feedback</h3>
+              <div id="interviewFeedback" class="list"><div class="item"><p>Start a mock interview to receive answer-by-answer coaching.</p></div></div>
+            </div>
+            <div class="panel">
+              <div class="row between center"><h3>Results</h3><button id="refreshInterviewResultsBtn" type="button">Refresh results</button></div>
+              <div id="interviewResultsSummary" class="list"><div class="item"><p>No completed interview yet.</p></div></div>
+              <div id="interviewResultsList" class="lesson-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-apply" class="tab-panel">
+          <div class="grid two">
+            <div class="panel">
+              <span class="eyebrow">Secondary product</span>
+              <h2>Apply support</h2>
+              <p class="meta">Use this after the training hub has sharpened your story.</p>
+              <form id="tailorForm" class="stack">
+                <input name="role" placeholder="Role" />
+                <textarea name="jobAd" placeholder="Paste part of the job ad"></textarea>
+                <input name="jobUrl" placeholder="Optional direct job ad link" />
+                <button type="submit">Generate application tailoring</button>
+              </form>
+              <div id="tailorOutput" class="list"></div>
+            </div>
+            <div class="stack gap-20">
+              <div class="panel">
+                <h3>Recruiter questions</h3>
+                <form id="questionsForm" class="stack">
+                  <input name="role" placeholder="Role" />
+                  <textarea name="jobAd" placeholder="Paste job ad details"></textarea>
+                  <button type="submit">Generate questions</button>
+                </form>
+                <div id="questionOutput" class="list"></div>
+              </div>
+              <div class="panel">
+                <h3>Track applications</h3>
+                <form id="applicationForm" class="stack">
+                  <input name="role" placeholder="Role" required />
+                  <input name="company" placeholder="Company" required />
+                  <select name="status">
+                    <option value="draft">Draft</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="interview">Interview</option>
+                    <option value="offer">Offer</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                  <textarea name="notes" placeholder="Notes"></textarea>
+                  <button type="submit">Save application</button>
+                </form>
+                <div id="applicationList" class="list"></div>
+              </div>
+              <div class="panel">
+                <div class="row between center wrap-gap"><h3>Job monitor</h3><button id="scanAllBtn" type="button">Scan all now</button></div>
+                <div id="jobMonitorSummary" class="panel-lite monitor-summary"><p class="meta">Add one or more job sources to start monitoring.</p></div>
+                <form id="jobMonitorSettingsForm" class="stack compact-settings">
+                  <label class="checkbox-row"><input id="autoScanEnabled" type="checkbox" checked /> Enable real-time auto-scan</label>
+                  <label>Scan interval (minutes)
+                    <input id="scanInterval" type="number" min="1" max="60" value="5" />
+                  </label>
+                  <button type="submit" class="secondary-action">Save monitor settings</button>
+                </form>
+                <form id="sourceForm" class="stack">
+                  <input name="url" placeholder="Job URL" required />
+                  <input name="field" placeholder="Field / target role" />
+                  <input name="location" placeholder="Location" />
+                  <input name="keywords" placeholder="Keywords" />
+                  <button type="submit">Save source</button>
+                </form>
+                <div id="sourceList" class="list"></div>
+                <h3>Matched jobs</h3>
+                <div id="jobList" class="list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-profile" class="tab-panel">
+          <div class="grid two">
+            <div class="panel">
+              <h2>Profile</h2>
+              <form id="profileForm" class="stack">
+                <input name="headline" placeholder="Headline" />
+                <textarea name="summary" placeholder="Summary"></textarea>
+                <div class="grid two compact-grid">
+                  <input name="email" placeholder="Email" />
+                  <input name="phone" placeholder="Phone" />
+                </div>
+                <div class="grid two compact-grid">
+                  <input name="location" placeholder="Location" />
+                  <input name="linkedin" placeholder="LinkedIn URL" />
+                </div>
+                <input name="skills" placeholder="Skills, comma separated" />
+                <input name="targetRoles" placeholder="Target roles" />
+                <textarea name="goals" placeholder="Goals"></textarea>
+                <input name="experienceLevel" placeholder="Experience level" />
+                <label>Optional CV text
+                  <textarea name="cvText" id="cvText" placeholder="Paste your CV or resume text here to improve skill-gap analysis, interview prep, and tailoring."></textarea>
+                </label>
+                <label>Optional CV file (TXT / MD / PDF / DOCX)
+                  <input type="file" id="cvFile" accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                </label>
+                <p class="meta" id="cvHelperText">You can start with profile details only. CV upload is optional and improves personalisation. TXT, MD, PDF, and DOCX are supported in this version. When a CV is loaded, Career Buddy also suggests headline, summary, contact details, and target roles.</p>
+                <div class="panel-lite">
+                  <div class="row between center"><h4>Evidenced skills from CV</h4><span class="chip soft">Auto-detected</span></div>
+                  <div id="extractedSkills" class="chips"></div>
+                </div>
+                <button type="submit">Save profile</button>
+              </form>
+            </div>
+            <div class="panel"><h3>How this helps</h3><p class="meta">Your saved profile personalises the training recommendations, readiness score, and job application support. CV text is optional: the Training Hub still works without it, but the recommendations become more precise when it is added.</p></div>
+          </div>
+        </section>
+
+        <section id="tab-admin" class="tab-panel">
+          <div class="panel"><h2>Admin overview</h2><div id="adminStats" class="grid three"></div></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+  "users": [
+    {
+      "id": "user_002bcdf8c235",
+      "name": "Sampson",
+      "email": "sam@example.com",
+      "passwordHash": "9b8769a4a742959a2d0298c36fb70623f2dfacda8436237df08d8dfd5b37374c",
+      "role": "admin"
+    },
+    {
+      "id": "user_c0f9c67c1091",
+      "name": "Test",
+      "email": "test@example.com",
+      "passwordHash": "9b8769a4a742959a2d0298c36fb70623f2dfacda8436237df08d8dfd5b37374c",
+      "role": "user"
+    },
+    {
+      "id": "user_7f81ccc390b9",
+      "name": "Test2",
+      "email": "test2@example.com",
+      "passwordHash": "9b8769a4a742959a2d0298c36fb70623f2dfacda8436237df08d8dfd5b37374c",
+      "role": "user"
+    },
+    {
+      "id": "user_676328cc90c5",
+      "name": "Test3",
+      "email": "test3@example.com",
+      "passwordHash": "9b8769a4a742959a2d0298c36fb70623f2dfacda8436237df08d8dfd5b37374c",
+      "role": "user"
+    }
+  ],
+  "profiles": {
+    "user_002bcdf8c235": {
+      "headline": "",
+      "summary": "",
+      "skills": "communication, cv writing",
+      "targetRoles": "",
+      "goals": "",
+      "experienceLevel": "",
+      "name": "Sampson"
+    },
+    "user_c0f9c67c1091": {
+      "headline": "",
+      "summary": "",
+      "skills": "communication, cv writing",
+      "targetRoles": "",
+      "goals": "",
+      "experienceLevel": "",
+      "name": "Test"
+    },
+    "user_7f81ccc390b9": {
+      "headline": "",
+      "summary": "",
+      "skills": "communication, cv writing",
+      "targetRoles": "",
+      "goals": "",
+      "experienceLevel": "",
+      "name": "Test2"
+    },
+    "user_676328cc90c5": {
+      "headline": "",
+      "summary": "",
+      "skills": "communication, cv writing",
+      "targetRoles": "",
+      "goals": "",
+      "experienceLevel": "",
+      "name": "Test3"
+    }
+  },
+  "learningPlans": {
+    "user_002bcdf8c235": [],
+    "user_c0f9c67c1091": [],
+    "user_7f81ccc390b9": [],
+    "user_676328cc90c5": []
+  },
+  "applications": {
+    "user_002bcdf8c235": [],
+    "user_c0f9c67c1091": [],
+    "user_7f81ccc390b9": [],
+    "user_676328cc90c5": []
+  },
+  "jobSources": {
+    "user_002bcdf8c235": [],
+    "user_c0f9c67c1091": [
+      {
+        "id": "source_6c826a1ef4de",
+        "url": "https://example.com/jobs",
+        "field": "energy engineer",
+        "location": "Finland",
+        "keywords": "energy storage, thermal",
+        "autoScanEnabled": true,
+        "status": "fallback",
+        "lastCheckedAt": "2026-03-30T08:57:55.544Z",
+        "lastResult": "Fallback reminder created because direct parsing was limited (fetch failed).",
+        "lastError": "fetch failed"
+      }
+    ],
+    "user_7f81ccc390b9": [
+      {
+        "id": "source_4ca6a376f4d5",
+        "url": "https://example.com/jobs",
+        "field": "energy engineer",
+        "location": "Finland",
+        "keywords": "energy storage, thermal",
+        "autoScanEnabled": true,
+        "status": "fallback",
+        "lastCheckedAt": "2026-03-30T08:57:55.547Z",
+        "lastResult": "Fallback reminder created because direct parsing was limited (fetch failed).",
+        "lastError": "fetch failed"
+      }
+    ],
+    "user_676328cc90c5": [
+      {
+        "id": "source_916cdde80d9a",
+        "url": "https://example.com/jobs",
+        "field": "energy engineer",
+        "location": "Finland",
+        "keywords": "energy storage, thermal",
+        "autoScanEnabled": true,
+        "status": "fallback",
+        "lastCheckedAt": "2026-03-30T08:57:55.549Z",
+        "lastResult": "Fallback reminder created because direct parsing was limited (fetch failed).",
+        "lastError": "fetch failed"
+      }
+    ]
+  },
+  "jobs": {
+    "user_002bcdf8c235": [],
+    "user_c0f9c67c1091": [
+      {
+        "id": "job_7757aba5892c",
+        "sourceId": "source_6c826a1ef4de",
+        "title": "energy engineer follow-up reminder",
+        "company": "Finland",
+        "fit": 58,
+        "notes": "Live page parsing was limited, so Career Buddy saved a fallback reminder. Open the direct source link and review the exact job advert manually.",
+        "jobUrl": "https://example.com/jobs",
+        "matchedAt": "2026-03-30T08:57:55.547Z",
+        "updatedAt": "2026-03-30T08:57:55.547Z"
+      }
+    ],
+    "user_7f81ccc390b9": [
+      {
+        "id": "job_fea3c7c405c1",
+        "sourceId": "source_4ca6a376f4d5",
+        "title": "energy engineer follow-up reminder",
+        "company": "Finland",
+        "fit": 58,
+        "notes": "Live page parsing was limited, so Career Buddy saved a fallback reminder. Open the direct source link and review the exact job advert manually.",
+        "jobUrl": "https://example.com/jobs",
+        "matchedAt": "2026-03-30T08:57:55.549Z",
+        "updatedAt": "2026-03-30T08:57:55.549Z"
+      }
+    ],
+    "user_676328cc90c5": [
+      {
+        "id": "job_3b87ae321dc5",
+        "sourceId": "source_916cdde80d9a",
+        "title": "energy engineer follow-up reminder",
+        "company": "Finland",
+        "fit": 58,
+        "notes": "Live page parsing was limited, so Career Buddy saved a fallback reminder. Open the direct source link and review the exact job advert manually.",
+        "jobUrl": "https://example.com/jobs",
+        "matchedAt": "2026-03-30T08:57:55.550Z",
+        "updatedAt": "2026-03-30T08:57:55.550Z"
+      },
+      {
+        "id": "job_d6f54868a7eb",
+        "sourceId": "source_916cdde80d9a",
+        "title": "energy engineer fallback match",
+        "company": "Finland",
+        "fit": 70,
+        "notes": "Live page parsing failed, so Career Buddy created a fallback reminder based on your saved source. You can still review the page manually and tailor an application from here.",
+        "jobUrl": "https://example.com/jobs",
+        "matchedAt": "2026-03-27T23:53:26.139Z"
+      }
+    ]
+  },
+  "interviewPacks": {
+    "user_002bcdf8c235": null,
+    "user_c0f9c67c1091": null,
+    "user_7f81ccc390b9": null,
+    "user_676328cc90c5": null
+  },
+  "sessions": {
+    "session_0e716605798b": "user_002bcdf8c235",
+    "session_97553081ee09": "user_c0f9c67c1091",
+    "session_6dc7bbf1be09": "user_7f81ccc390b9",
+    "session_70a0c6a877a8": "user_676328cc90c5"
+  },
+  "interviewSessions": {
+    "user_c0f9c67c1091": [],
+    "user_7f81ccc390b9": [],
+    "user_676328cc90c5": []
+  },
+  "monitorSettings": {
+    "autoScanEnabled": true,
+    "intervalMinutes": 5,
+    "lastAutoScanAt": "2026-03-30T08:57:55.550Z",
+    "lastAutoScanSummary": "Auto-scan: 3 source(s), 0 new, 3 updated, 3 error(s)."
+  }
+}
